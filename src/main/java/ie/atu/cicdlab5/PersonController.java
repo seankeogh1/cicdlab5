@@ -34,6 +34,10 @@ public class PersonController {
         return service.deleteByEmployeeId(id);
 
     }
+    @PutMapping("/{id}")
+    public Person update(@PathVariable String id, @Valid @RequestBody Person person) {
+        return service.updateByEmployeeId(id, person);
+    }
 }
 
 
