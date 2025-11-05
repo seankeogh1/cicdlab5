@@ -28,6 +28,12 @@ public class PersonController {
     public Person byEmployeeId(@PathVariable String id) {
         return service.findByEmployeeId(id);
     }
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public Person byEmployeeID(@PathVariable String id) {
+        return service.deleteByEmployeeId(id);
+
+    }
 }
 
 

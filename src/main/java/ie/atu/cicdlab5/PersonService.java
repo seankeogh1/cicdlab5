@@ -24,6 +24,13 @@ public class PersonService {
     public Person findByEmployeeId(String id) {
         return repo.findByEmployeeId(id)
                 .orElseThrow(() -> new IllegalArgumentException("Person not found"));
+
+    }
+    public Person deleteByEmployeeId(String id) {
+        Person p = repo.findByEmployeeId(id)
+                .orElseThrow(() -> new IllegalArgumentException("Person not found"));
+        repo.delete(p);
+        return p;
     }
 
 
