@@ -32,6 +32,15 @@ public class PersonService {
         repo.delete(p);
         return p;
     }
+    public Person updateByEmployeeId(String id, Person p) {
+        Person p1 = repo.findByEmployeeId(id)
+                .orElseThrow(() -> new IllegalArgumentException("Person not found"));
+        p1.setName(p.getName());
+        p1.setEmail(p.getEmail());
+        p1.setDepartment(p.getDepartment());
+        p1.setPosition(p.getPosition());
+        return repo.save(p1);
+    }
 
 
 }
